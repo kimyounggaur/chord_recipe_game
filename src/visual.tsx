@@ -38,17 +38,13 @@ export function Token({ midi, label, slot = 0, active = false }: {
   </span>;
 }
 
-const RECTS: Record<string, { file: string; rect: [number, number, number, number] }> = {
-  plaque: { file: 'ui.png', rect: [439, 0, 1097, 210] },
-  order: { file: 'ui.png', rect: [482, 354, 338, 418] },
-  book: { file: 'ui.png', rect: [826, 342, 710, 428] },
-  plate: { file: 'ui.png', rect: [0, 776, 449, 248] },
-  board: { file: 'props.png', rect: [951, 60, 585, 237] },
-  bell: { file: 'props.png', rect: [387, 731, 252, 248] },
-  jar: { file: 'props.png', rect: [0, 706, 229, 318] },
+const MODELS = {
+  plaque: 'ui_recipe_panel', order: 'ui_order_ticket', book: 'recipe-book',
+  plate: 'serving-plate', board: 'cutting-board', bell: 'service-bell', jar: 'ingredient-jar',
 };
 
-export function Sprite({ kind }: { kind: 'book' | 'order' | 'plate' | 'board' | 'bell' | 'plaque' | 'jar' }) {
-  const { file, rect } = RECTS[kind];
-  return <Atlas file={file} width={1536} height={1024} rect={rect} className={`sprite-${kind}`} />;
+export function Sprite({ kind }: { kind: keyof typeof MODELS }) {
+  return <span className={`asset-sprite remaster-sprite sprite-${kind}`} aria-hidden="true">
+    <img src={`/assets/remaster/png/${MODELS[kind]}.webp`} alt="" draggable="false" loading="lazy" />
+  </span>;
 }
